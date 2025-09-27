@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کتابخانه - کافه اسپرلوس</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--jade:#2e8b57;
+--brown:#6b3f2b;
+--bg:#fbfbf9;
+--muted:#6b6b6b;
+--card:#ffffff;
+font-family:'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:linear-gradient(180deg,var(--bg),#f5f6f5);color:#111}
+.app{max-width:920px;margin:18px auto;padding:16px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column}
+.brand h1{margin:0;font-size:20px;color:var(--brown)}
+.brand p{margin:0;font-size:12px;color:#6b6b6b}
+.ig{display:flex;align-items:center;gap:8px;margin-left:auto;flex-direction:column}
+.ig button{display:inline-block;padding:10px 14px;border-radius:12px;border:none;font-weight:700;cursor:pointer;background:linear-gradient(90deg,#2e8b57,#246b45);color:#fff;transition:transform 0.2s,box-shadow 0.2s;}
+.ig button:hover{transform:translateY(-3px);box-shadow:0 8px 16px rgba(0,0,0,0.2);}
+.discount-message{margin-top:6px;font-weight:600;color:#28a745;font-size:14px;text-align:center}
+.main-nav{display:flex;gap:12px;margin:14px 0;flex-wrap:wrap;justify-content:center}
+.main-nav a{text-decoration:none;padding:8px 16px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,0.06);color:#333;font-weight:500;transition:all .3s}
+.main-nav a:hover{background:linear-gradient(90deg,var(--jade),#246b45);color:#fff;transform:translateY(-2px)}
+.books{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.book-card{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 6px 18px rgba(28,28,28,0.06);display:flex;flex-direction:column;gap:8px;transition:transform .18s ease,box-shadow .18s ease}
+.book-card:hover{transform:translateY(-6px);box-shadow:0 12px 28px rgba(20,20,20,0.08)}
+.book-title{font-weight:600}
+.book-author{font-size:13px;color:var(--muted)}
+.event-card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(28,28,28,0.06);margin-top:16px}
+@media(max-width:700px){.books{grid-template-columns:1fr}.main-nav a{margin:4px 0;display:block;text-align:center}}
+</style>
+</head>
+<body>
+<div class="app fade-in">
+<header>
+<div style="width:56px;height:56px;border-radius:12px;background:linear-gradient(180deg,var(--jade),#246b45);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700"></div>
+<div class="brand">
+<h1>کافه اسپرلوس</h1>
+<p>تخفیف با فالو اینستاگرام 🎉</p>
+</div>
+<div class="ig">
+<button id="claimedBtn">من فالو کردم و جایزه می‌گیرم!</button>
+<p id="discountMessage" class="discount-message"></p>
+</div>
+</header>
+
+<nav class="main-nav">
+<a href="index.html">خانه</a>
+<a href="menu.html">منو</a>
+<a href="library.html">کتابخانه</a>
+<a href="events.html">رویدادها</a>
+<a href="about.html">درباره ما</a>
+<a href="contact.html">تماس با ما</a>
+</nav>
+
+<main>
+<h1 class="page-title">کتابخانه کافه</h1>
+<div class="books">
+<div class="book-card"><div class="book-title">کافه و خلاقیت</div><div class="book-author">نویسنده: علی رضایی</div></div>
+<div class="book-card"><div class="book-title">ادبیات امروز</div><div class="book-author">نویسنده: مریم صادقی</div></div>
+<div class="book-card"><div class="book-title">چای و فلسفه</div><div class="book-author">نویسنده: فرزاد کریمی</div></div>
+<div class="book-card"><div class="book-title">داستان کوتاه</div><div class="book-author">نویسنده: سارا محمدی</div></div>
+</div>
+
+<div class="event-card">
+<h2>ایونت نمونه: رونمایی کتاب جدید</h2>
+<p>زمان: شنبه، ساعت 16:00</p>
+<p>توضیح: همراه با پذیرایی و گفتگو با نویسنده</p>
+</div>
+</main>
+
+<footer>
+<div>© 2025 کافه اسپرلوس</div>
+<div>ما را در اینستاگرام دنبال کنید: <a href="https://instagram.com/sperloscafe" target="_blank">@sperloscafe</a></div>
+</footer>
+</div>
+
+<script>
+let discountGiven=false;
+document.getElementById('claimedBtn').addEventListener('click',function(){
+if(!discountGiven){
+const discount=Math.floor(Math.random()*10)+1;
+document.getElementById('discountMessage').textContent=`تبریک! شما ${discount}% تخفیف دریافت کردید 🎉`;
+discountGiven=true;
+window.open('https://www.instagram.com/sperloscafe','_blank');
+}});
+</script>
+</body>
+</html>
